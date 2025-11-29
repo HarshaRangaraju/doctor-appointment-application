@@ -49,7 +49,7 @@ if [ $? -eq 0 ]; then
     echo "   npm start"
     echo ""
     echo "3. Open your browser:"
-    echo "   Frontend: http://localhost:4200"
+    echo "   Frontend: http://localhost:8081"
     echo "   API: http://localhost:8080"
     echo "   Swagger: http://localhost:8080/swagger"
     echo ""

@@ -65,7 +65,7 @@ npm start
 ng serve
 ```
 
-The application will be available at `http://localhost:4200`
+The application will be available at `http://localhost:8081`
 
 ## Project Structure
 
@@ -148,7 +148,7 @@ The application uses custom CSS with:
 ## Troubleshooting
 
 ### CORS Issues
-If you encounter CORS errors, make sure the backend API has CORS enabled for `http://localhost:4200`
+If you encounter CORS errors, make sure the backend API has CORS enabled for `http://localhost:8081`
 
 ### API Connection Issues
 - Verify the API is running on `http://localhost:8080`
@@ -156,9 +156,9 @@ If you encounter CORS errors, make sure the backend API has CORS enabled for `ht
 - Ensure both applications are running simultaneously
 
 ### Port Already in Use
-If port 4200 is already in use, you can run on a different port:
+If port 8081 is already in use, you can run on a different port:
 ```bash
-ng serve --port 4300
+ng serve --port 8082
 ```
 
 ## Build for Production

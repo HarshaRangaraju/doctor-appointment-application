@@ -87,7 +87,7 @@ npm start
 ng serve
 ```
 
-The application will be available at `http://localhost:4200`
+The application will be available at `http://localhost:8081`
 
 ## Running the Full Application
 
@@ -105,7 +105,7 @@ npm start
 ```
 
 3. **Access the Application**:
-   - Frontend UI: http://localhost:4200
+   - Frontend UI: http://localhost:8081
    - Backend API: http://localhost:8080
    - Swagger Docs: http://localhost:8080/swagger
 
@@ -160,7 +160,7 @@ npm start
 ## Development Notes
 
 - The backend uses an in-memory database, so data is reset on restart
-- CORS is configured to allow requests from `http://localhost:4200`
+- CORS is configured to allow requests from `http://localhost:8081`
 - The Angular app automatically handles API errors and displays user-friendly messages
 
 ## Quality Metrics

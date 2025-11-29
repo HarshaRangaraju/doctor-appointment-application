@@ -25,7 +25,7 @@ echo "⏳ Waiting for API to start..."
 sleep 5
 
 # Start the Angular UI
-echo "🚀 Starting Angular UI on port 4200..."
+echo "🚀 Starting Angular UI on port 8081..."
 cd student-ui
 npm start &
 UI_PID=$!
@@ -37,7 +37,7 @@ echo ""
 echo "=================================="
 echo "Access the application at:"
 echo "=================================="
-echo "Frontend: http://localhost:4200"
+echo "Frontend: http://localhost:8081"
 echo "API: http://localhost:8080"
 echo "Swagger: http://localhost:8080/swagger"
 echo ""
