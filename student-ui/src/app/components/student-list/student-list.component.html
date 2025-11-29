@@ -1,0 +1,67 @@
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <h1>🎓 Student Management System</h1>
+    <p>Manage your students with ease</p>
+  </div>
+
+  <!-- Error Message -->
+  <div class="error-message" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <!-- Add Student Button -->
+  <div class="add-button-container" *ngIf="!showForm">
+    <button class="btn-add" (click)="onAddStudent()">
+      ➕ Add New Student
+    </button>
+  </div>
+
+  <!-- Student Form -->
+  <app-student-form 
+    *ngIf="showForm"
+    [student]="editingStudent"
+    (submitForm)="onFormSubmit($event)"
+    (cancelForm)="onFormCancel()">
+  </app-student-form>
+
+  <!-- Loading State -->
+  <div class="loading" *ngIf="loading">
+    Loading students...
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!loading && students.length === 0 && !showForm">
+    <h3>No Students Found</h3>
+    <p>Click the "Add New Student" button to get started!</p>
+  </div>
+
+  <!-- Students Grid -->
+  <div class="cards-grid" *ngIf="!loading && students.length > 0 && !showForm">
+    <div class="student-card" *ngFor="let student of students">
+      <div class="card-image">
+        <img [src]="getStudentImage(student.id)" [alt]="student.name" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+      <div class="card-content">
+        <h2 class="student-name">{{ student.name }}</h2>
+        <div class="student-info">
+          <strong>📧 Email:</strong> {{ student.email }}
+        </div>
+        <div class="student-info">
+          <strong>🎂 Age:</strong> {{ student.age }} years
+        </div>
+        <div class="student-info">
+          <strong>📚 Course:</strong> {{ student.course }}
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-primary" (click)="onEditStudent(student)">
+          ✏️ Edit
+        </button>
+        <button class="btn btn-danger" (click)="onDeleteStudent(student.id)">
+          🗑️ Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

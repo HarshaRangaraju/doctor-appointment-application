@@ -1,0 +1,23 @@
+# node_modules
+/node_modules
+npm-debug.log
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Build
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# Angular
+/.angular/cache
+
+# System Files
+.DS_Store
+Thumbs.db

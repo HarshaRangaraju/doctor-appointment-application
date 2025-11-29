@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.EntityFrameworkCore;
 using StudentWebApi.Data;
+using StudentWebApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +17,18 @@ builder.WebHost.ConfigureKestrel(options =>
 builder.Services.AddDbContext<StudentContext>(options =>
     options.UseInMemoryDatabase("StudentList"));
 builder.Services.AddControllers();
+
+// Add CORS
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAngularApp",
+        policy =>
+        {
+            policy.WithOrigins("http://localhost:4200")
+                  .AllowAnyHeader()
+                  .AllowAnyMethod();
+        });
+});
 
 // Add Swagger services
 builder.Services.AddEndpointsApiExplorer();
@@ -32,7 +45,70 @@ app.UseSwaggerUI(c =>
     c.RoutePrefix = "swagger";
 });
 
+app.UseCors("AllowAngularApp");
+
 app.UseAuthorization();
 app.MapControllers();
+
+// Seed initial data
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<StudentContext>();
+    
+    if (!context.Students.Any())
+    {
+        context.Students.AddRange(
+            new Student 
+            { 
+                Id = 1, 
+                Name = "John Doe", 
+                Email = "john.doe@example.com", 
+                Age = 22, 
+                Course = "Computer Science" 
+            },
+            new Student 
+            { 
+                Id = 2, 
+                Name = "Jane Smith", 
+                Email = "jane.smith@example.com", 
+                Age = 21, 
+                Course = "Information Technology" 
+            },
+            new Student 
+            { 
+                Id = 3, 
+                Name = "Mike Johnson", 
+                Email = "mike.johnson@example.com", 
+                Age = 23, 
+                Course = "Software Engineering" 
+            },
+            new Student 
+            { 
+                Id = 4, 
+                Name = "Emily Davis", 
+                Email = "emily.davis@example.com", 
+                Age = 20, 
+                Course = "Data Science" 
+            },
+            new Student 
+            { 
+                Id = 5, 
+                Name = "Sarah Wilson", 
+                Email = "sarah.wilson@example.com", 
+                Age = 22, 
+                Course = "Business Administration" 
+            },
+            new Student 
+            { 
+                Id = 6, 
+                Name = "David Brown", 
+                Email = "david.brown@example.com", 
+                Age = 24, 
+                Course = "Engineering" 
+            }
+        );
+        context.SaveChanges();
+    }
+}
 
 app.Run();
