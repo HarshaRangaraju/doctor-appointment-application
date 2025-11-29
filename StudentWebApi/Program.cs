@@ -24,7 +24,10 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowAngularApp",
         policy =>
         {
-            policy.WithOrigins("http://localhost:8081")
+            policy.WithOrigins(
+                "http://localhost:8081",
+                "https://8081-aeccbbbfacfc339561398cdbaeceone.premiumproject.examly.io"
+            )
                   .AllowAnyHeader()
                   .AllowAnyMethod();
         });

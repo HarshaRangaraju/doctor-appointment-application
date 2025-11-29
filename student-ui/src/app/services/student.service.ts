@@ -7,7 +7,7 @@ import { Student } from '../models/student.model';
   providedIn: 'root'
 })
 export class StudentService {
-  private apiUrl = 'http://localhost:8080/api/Students';
+  private apiUrl = 'https://8080-aeccbbbfacfc339561398cdbaeceone.premiumproject.examly.io/api/Students';
 
   constructor(private http: HttpClient) { }
 
