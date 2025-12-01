@@ -7,7 +7,7 @@ import { Doctor, Appointment } from '../models/models';
   providedIn: 'root'
 })
 export class ApiService {
-  private apiUrl = 'http://localhost:8080/api';
+  private apiUrl = 'https://8080-aeccbbbfacfc339561398cdbaeceone.premiumproject.examly.io/api';
 
   constructor(private http: HttpClient) { }
 
