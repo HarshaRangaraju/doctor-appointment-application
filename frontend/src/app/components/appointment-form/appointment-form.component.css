@@ -1,1 +1,43 @@
 /* Component specific styles */
+
+/* Form Validation Styles */
+.required {
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+input.error,
+select.error,
+textarea.error {
+  border-color: #e74c3c !important;
+  background-color: #fff5f5;
+}
+
+.error-message {
+  color: #e74c3c;
+  font-size: 12px;
+  margin-top: 5px;
+  display: block;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}

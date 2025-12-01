@@ -1,43 +1,81 @@
 <div class="card">
   <h2>Book New Appointment</h2>
   
-  <div class="form-group">
-    <label>Select Doctor:</label>
-    <select [(ngModel)]="appointment.doctorId">
-      <option value="0">-- Select a Doctor --</option>
-      <option *ngFor="let doctor of doctors" [value]="doctor.id">
-        {{ doctor.name }} - {{ doctor.specialization }}
-      </option>
-    </select>
-  </div>
+  <form [formGroup]="appointmentForm" (ngSubmit)="bookAppointment()">
+    <div class="form-group">
+      <label>Select Doctor: <span class="required">*</span></label>
+      <select formControlName="doctorId" [class.error]="isFieldInvalid('doctorId')">
+        <option [value]="0">-- Select a Doctor --</option>
+        <option *ngFor="let doctor of doctors" [value]="doctor.id">
+          {{ doctor.name }} - {{ doctor.specialization }}
+        </option>
+      </select>
+      <div class="error-message" *ngIf="isFieldInvalid('doctorId')">
+        {{ getFieldError('doctorId') }}
+      </div>
+    </div>
 
-  <div class="form-group">
-    <label>Patient Name:</label>
-    <input type="text" [(ngModel)]="appointment.patientName" placeholder="Enter your name">
-  </div>
+    <div class="form-group">
+      <label>Patient Name: <span class="required">*</span></label>
+      <input 
+        type="text" 
+        formControlName="patientName" 
+        placeholder="Enter your name"
+        [class.error]="isFieldInvalid('patientName')">
+      <div class="error-message" *ngIf="isFieldInvalid('patientName')">
+        {{ getFieldError('patientName') }}
+      </div>
+    </div>
 
-  <div class="form-group">
-    <label>Patient Email:</label>
-    <input type="email" [(ngModel)]="appointment.patientEmail" placeholder="Enter your email">
-  </div>
+    <div class="form-group">
+      <label>Patient Email: <span class="required">*</span></label>
+      <input 
+        type="email" 
+        formControlName="patientEmail" 
+        placeholder="Enter your email"
+        [class.error]="isFieldInvalid('patientEmail')">
+      <div class="error-message" *ngIf="isFieldInvalid('patientEmail')">
+        {{ getFieldError('patientEmail') }}
+      </div>
+    </div>
 
-  <div class="form-group">
-    <label>Appointment Date:</label>
-    <input type="date" [(ngModel)]="appointment.appointmentDate">
-  </div>
+    <div class="form-group">
+      <label>Appointment Date: <span class="required">*</span></label>
+      <input 
+        type="date" 
+        formControlName="appointmentDate"
+        [min]="minDate"
+        [class.error]="isFieldInvalid('appointmentDate')">
+      <div class="error-message" *ngIf="isFieldInvalid('appointmentDate')">
+        {{ getFieldError('appointmentDate') }}
+      </div>
+    </div>
 
-  <div class="form-group">
-    <label>Time Slot:</label>
-    <select [(ngModel)]="appointment.timeSlot">
-      <option value="">-- Select a Time --</option>
-      <option *ngFor="let slot of timeSlots" [value]="slot">{{ slot }}</option>
-    </select>
-  </div>
+    <div class="form-group">
+      <label>Time Slot: <span class="required">*</span></label>
+      <select formControlName="timeSlot" [class.error]="isFieldInvalid('timeSlot')">
+        <option value="">-- Select a Time --</option>
+        <option *ngFor="let slot of timeSlots" [value]="slot">{{ slot }}</option>
+      </select>
+      <div class="error-message" *ngIf="isFieldInvalid('timeSlot')">
+        {{ getFieldError('timeSlot') }}
+      </div>
+    </div>
 
-  <div class="form-group">
-    <label>Reason for Visit:</label>
-    <textarea [(ngModel)]="appointment.reason" rows="4" placeholder="Describe your symptoms or reason for visit"></textarea>
-  </div>
+    <div class="form-group">
+      <label>Reason for Visit: <span class="required">*</span></label>
+      <textarea 
+        formControlName="reason" 
+        rows="4" 
+        placeholder="Describe your symptoms or reason for visit (minimum 10 characters)"
+        [class.error]="isFieldInvalid('reason')"></textarea>
+      <div class="error-message" *ngIf="isFieldInvalid('reason')">
+        {{ getFieldError('reason') }}
+      </div>
+    </div>
 
-  <button (click)="bookAppointment()">Book Appointment</button>
+    <button type="submit" [disabled]="appointmentForm.invalid && appointmentForm.touched">
+      Book Appointment
+    </button>
+  </form>
 </div>

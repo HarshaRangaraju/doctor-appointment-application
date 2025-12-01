@@ -27,7 +27,8 @@ export class AppointmentListComponent implements OnInit {
       },
       error: (error) => {
         console.error('Error loading appointments:', error);
-        this.notificationService.error('Failed to load appointments. Please try again.');
+        const errorMsg = this.getErrorMessage(error);
+        this.notificationService.error(`Failed to load appointments: ${errorMsg}`);
       }
     });
   }
@@ -41,9 +42,30 @@ export class AppointmentListComponent implements OnInit {
         },
         error: (error) => {
           console.error('Error cancelling appointment:', error);
-          this.notificationService.error('Failed to cancel appointment. Please try again.');
+          const errorMsg = this.getErrorMessage(error);
+          this.notificationService.error(`Failed to cancel appointment: ${errorMsg}`);
         }
       });
+    }
+  }
+
+  private getErrorMessage(error: any): string {
+    if (error.error?.message) {
+      return error.error.message;
+    } else if (error.error?.title) {
+      return error.error.title;
+    } else if (error.message) {
+      return error.message;
+    } else if (error.status === 0) {
+      return 'Cannot connect to server. Please check your connection.';
+    } else if (error.status === 400) {
+      return 'Invalid request.';
+    } else if (error.status === 404) {
+      return 'Appointment not found.';
+    } else if (error.status === 500) {
+      return 'Server error occurred.';
+    } else {
+      return 'An unexpected error occurred.';
     }
   }
 
