@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiService } from '../../services/api.service';
+import { NotificationService } from '../../services/notification.service';
 import { Doctor } from '../../models/models';
 
 @Component({
@@ -12,7 +13,10 @@ export class DoctorListComponent implements OnInit {
   newDoctor: Doctor = { id: 0, name: '', specialization: '', email: '' };
   editingDoctor: Doctor | null = null;
 
-  constructor(private apiService: ApiService) { }
+  constructor(
+    private apiService: ApiService,
+    private notificationService: NotificationService
+  ) { }
 
   ngOnInit(): void {
     this.loadDoctors();
@@ -25,6 +29,7 @@ export class DoctorListComponent implements OnInit {
       },
       error: (error) => {
         console.error('Error loading doctors:', error);
+        this.notificationService.error('Failed to load doctors. Please try again.');
       }
     });
   }
@@ -35,11 +40,15 @@ export class DoctorListComponent implements OnInit {
         next: () => {
           this.loadDoctors();
           this.newDoctor = { id: 0, name: '', specialization: '', email: '' };
+          this.notificationService.success('Doctor added successfully!');
         },
         error: (error) => {
           console.error('Error adding doctor:', error);
+          this.notificationService.error('Failed to add doctor. Please try again.');
         }
       });
+    } else {
+      this.notificationService.warning('Please fill all doctor fields.');
     }
   }
 
@@ -53,9 +62,11 @@ export class DoctorListComponent implements OnInit {
         next: () => {
           this.loadDoctors();
           this.editingDoctor = null;
+          this.notificationService.success('Doctor updated successfully!');
         },
         error: (error) => {
           console.error('Error updating doctor:', error);
+          this.notificationService.error('Failed to update doctor. Please try again.');
         }
       });
     }
@@ -66,9 +77,11 @@ export class DoctorListComponent implements OnInit {
       this.apiService.deleteDoctor(id).subscribe({
         next: () => {
           this.loadDoctors();
+          this.notificationService.success('Doctor deleted successfully!');
         },
         error: (error) => {
           console.error('Error deleting doctor:', error);
+          this.notificationService.error('Failed to delete doctor. Please try again.');
         }
       });
     }

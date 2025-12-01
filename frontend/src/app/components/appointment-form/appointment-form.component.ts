@@ -1,5 +1,6 @@
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { ApiService } from '../../services/api.service';
+import { NotificationService } from '../../services/notification.service';
 import { Doctor, Appointment } from '../../models/models';
 
 @Component({
@@ -26,7 +27,10 @@ export class AppointmentFormComponent implements OnInit {
     '02:00 PM', '03:00 PM', '04:00 PM', '05:00 PM'
   ];
 
-  constructor(private apiService: ApiService) { }
+  constructor(
+    private apiService: ApiService,
+    private notificationService: NotificationService
+  ) { }
 
   ngOnInit(): void {
     this.loadDoctors();
@@ -39,6 +43,7 @@ export class AppointmentFormComponent implements OnInit {
       },
       error: (error) => {
         console.error('Error loading doctors:', error);
+        this.notificationService.error('Failed to load doctors. Please try again.');
       }
     });
   }
@@ -50,7 +55,7 @@ export class AppointmentFormComponent implements OnInit {
       
       this.apiService.createAppointment(this.appointment).subscribe({
         next: () => {
-          alert('Appointment booked successfully!');
+          this.notificationService.success('Appointment booked successfully!');
           this.appointment = {
             id: 0,
             doctorId: 0,
@@ -64,11 +69,11 @@ export class AppointmentFormComponent implements OnInit {
         },
         error: (error) => {
           console.error('Error booking appointment:', error);
-          alert('Error booking appointment. Please try again.');
+          this.notificationService.error('Error booking appointment. Please try again.');
         }
       });
     } else {
-      alert('Please fill all fields.');
+      this.notificationService.warning('Please fill all fields.');
     }
   }
 }

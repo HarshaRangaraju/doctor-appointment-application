@@ -1,33 +1,74 @@
 <div class="card">
   <h2>Scheduled Appointments</h2>
   
-  <table *ngIf="appointments.length > 0">
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Doctor</th>
-        <th>Patient Name</th>
-        <th>Patient Email</th>
-        <th>Date</th>
-        <th>Time</th>
-        <th>Reason</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let appointment of appointments">
-        <td>{{ appointment.id }}</td>
-        <td>{{ appointment.doctor?.name || 'N/A' }}</td>
-        <td>{{ appointment.patientName }}</td>
-        <td>{{ appointment.patientEmail }}</td>
-        <td>{{ formatDate(appointment.appointmentDate) }}</td>
-        <td>{{ appointment.timeSlot }}</td>
-        <td>{{ appointment.reason }}</td>
-        <td class="actions">
-          <button class="danger" (click)="deleteAppointment(appointment.id)">Cancel</button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-  <p *ngIf="appointments.length === 0">No appointments scheduled yet.</p>
+  <div class="appointments-grid" *ngIf="appointments.length > 0">
+    <div class="appointment-card" *ngFor="let appointment of appointments">
+      <div class="appointment-card-header">
+        <div class="appointment-icon">📅</div>
+        <div class="appointment-status">
+          <span class="status-badge">Scheduled</span>
+        </div>
+      </div>
+      
+      <div class="appointment-card-body">
+        <div class="appointment-section">
+          <h4 class="section-title">Doctor Information</h4>
+          <div class="appointment-detail">
+            <span class="detail-icon">👨‍⚕️</span>
+            <span class="detail-label">Doctor:</span>
+            <span class="detail-value">{{ appointment.doctor?.name || 'N/A' }}</span>
+          </div>
+        </div>
+        
+        <div class="appointment-section">
+          <h4 class="section-title">Patient Information</h4>
+          <div class="appointment-detail">
+            <span class="detail-icon">👤</span>
+            <span class="detail-label">Name:</span>
+            <span class="detail-value">{{ appointment.patientName }}</span>
+          </div>
+          <div class="appointment-detail">
+            <span class="detail-icon">📧</span>
+            <span class="detail-label">Email:</span>
+            <span class="detail-value">{{ appointment.patientEmail }}</span>
+          </div>
+        </div>
+        
+        <div class="appointment-section">
+          <h4 class="section-title">Appointment Details</h4>
+          <div class="appointment-detail">
+            <span class="detail-icon">📅</span>
+            <span class="detail-label">Date:</span>
+            <span class="detail-value">{{ formatDate(appointment.appointmentDate) }}</span>
+          </div>
+          <div class="appointment-detail">
+            <span class="detail-icon">⏰</span>
+            <span class="detail-label">Time:</span>
+            <span class="detail-value">{{ appointment.timeSlot }}</span>
+          </div>
+          <div class="appointment-detail">
+            <span class="detail-icon">📝</span>
+            <span class="detail-label">Reason:</span>
+            <span class="detail-value reason-text">{{ appointment.reason }}</span>
+          </div>
+        </div>
+        
+        <div class="appointment-meta">
+          <span class="meta-id">ID: #{{ appointment.id }}</span>
+        </div>
+      </div>
+      
+      <div class="appointment-card-footer">
+        <button class="btn-cancel danger" (click)="deleteAppointment(appointment.id)">
+          <span class="btn-icon">✖️</span> Cancel Appointment
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="empty-state" *ngIf="appointments.length === 0">
+    <div class="empty-icon">📅</div>
+    <h3>No Appointments Scheduled</h3>
+    <p>Book your first appointment using the "Book Appointment" tab.</p>
+  </div>
 </div>

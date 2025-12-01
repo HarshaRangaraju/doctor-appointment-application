@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiService } from '../../services/api.service';
+import { NotificationService } from '../../services/notification.service';
 import { Appointment } from '../../models/models';
 
 @Component({
@@ -10,7 +11,10 @@ import { Appointment } from '../../models/models';
 export class AppointmentListComponent implements OnInit {
   appointments: Appointment[] = [];
 
-  constructor(private apiService: ApiService) { }
+  constructor(
+    private apiService: ApiService,
+    private notificationService: NotificationService
+  ) { }
 
   ngOnInit(): void {
     this.loadAppointments();
@@ -23,6 +27,7 @@ export class AppointmentListComponent implements OnInit {
       },
       error: (error) => {
         console.error('Error loading appointments:', error);
+        this.notificationService.error('Failed to load appointments. Please try again.');
       }
     });
   }
@@ -32,10 +37,11 @@ export class AppointmentListComponent implements OnInit {
       this.apiService.deleteAppointment(id).subscribe({
         next: () => {
           this.loadAppointments();
-          alert('Appointment cancelled successfully.');
+          this.notificationService.success('Appointment cancelled successfully.');
         },
         error: (error) => {
           console.error('Error cancelling appointment:', error);
+          this.notificationService.error('Failed to cancel appointment. Please try again.');
         }
       });
     }

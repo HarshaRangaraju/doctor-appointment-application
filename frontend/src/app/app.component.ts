@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-root',
   template: `
+    <app-notification></app-notification>
     <div class="container">
       <h1>🏥 Clinic Appointment System</h1>
       

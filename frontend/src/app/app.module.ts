@@ -7,13 +7,15 @@ import { AppComponent } from './app.component';
 import { DoctorListComponent } from './components/doctor-list/doctor-list.component';
 import { AppointmentFormComponent } from './components/appointment-form/appointment-form.component';
 import { AppointmentListComponent } from './components/appointment-list/appointment-list.component';
+import { NotificationComponent } from './components/notification/notification.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     DoctorListComponent,
     AppointmentFormComponent,
-    AppointmentListComponent
+    AppointmentListComponent,
+    NotificationComponent
   ],
   imports: [
     BrowserModule,
