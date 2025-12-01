@@ -1,0 +1,43 @@
+<div class="card">
+  <h2>Book New Appointment</h2>
+  
+  <div class="form-group">
+    <label>Select Doctor:</label>
+    <select [(ngModel)]="appointment.doctorId">
+      <option value="0">-- Select a Doctor --</option>
+      <option *ngFor="let doctor of doctors" [value]="doctor.id">
+        {{ doctor.name }} - {{ doctor.specialization }}
+      </option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Patient Name:</label>
+    <input type="text" [(ngModel)]="appointment.patientName" placeholder="Enter your name">
+  </div>
+
+  <div class="form-group">
+    <label>Patient Email:</label>
+    <input type="email" [(ngModel)]="appointment.patientEmail" placeholder="Enter your email">
+  </div>
+
+  <div class="form-group">
+    <label>Appointment Date:</label>
+    <input type="date" [(ngModel)]="appointment.appointmentDate">
+  </div>
+
+  <div class="form-group">
+    <label>Time Slot:</label>
+    <select [(ngModel)]="appointment.timeSlot">
+      <option value="">-- Select a Time --</option>
+      <option *ngFor="let slot of timeSlots" [value]="slot">{{ slot }}</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Reason for Visit:</label>
+    <textarea [(ngModel)]="appointment.reason" rows="4" placeholder="Describe your symptoms or reason for visit"></textarea>
+  </div>
+
+  <button (click)="bookAppointment()">Book Appointment</button>
+</div>

@@ -1,0 +1,33 @@
+<div class="card">
+  <h2>Scheduled Appointments</h2>
+  
+  <table *ngIf="appointments.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Doctor</th>
+        <th>Patient Name</th>
+        <th>Patient Email</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Reason</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let appointment of appointments">
+        <td>{{ appointment.id }}</td>
+        <td>{{ appointment.doctor?.name || 'N/A' }}</td>
+        <td>{{ appointment.patientName }}</td>
+        <td>{{ appointment.patientEmail }}</td>
+        <td>{{ formatDate(appointment.appointmentDate) }}</td>
+        <td>{{ appointment.timeSlot }}</td>
+        <td>{{ appointment.reason }}</td>
+        <td class="actions">
+          <button class="danger" (click)="deleteAppointment(appointment.id)">Cancel</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="appointments.length === 0">No appointments scheduled yet.</p>
+</div>
